@@ -1,0 +1,8 @@
+yaskawa_moveit:
+  ros__parameters:
+    planning_group: "arm" # group name from PIPER .srdf should be used
+    ee_link: "tool_tcp"     # use the flange that is actually present. If not leave the link_6
+    workcell: "none"      # Do not laod the gp25 working cell
+    approach_height: 0.08 # small arm -> small approach
+    velocity_scalling: 0.1 # this number should be small for real hardware (slower and safer)
+    path_velocity_scaling: 0.05

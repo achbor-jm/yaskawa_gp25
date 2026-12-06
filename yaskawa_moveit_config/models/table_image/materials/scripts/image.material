@@ -1,0 +1,22 @@
+material TableImage/Picture
+{
+  technique
+  {
+    pass
+    {
+      texture_unit
+      {
+        texture plate0.jpg
+      }
+    }
+  }
+}
+
+pass
+{
+  lighting off
+  texture_unit
+  {
+    texture plate0.jpg
+  }
+}

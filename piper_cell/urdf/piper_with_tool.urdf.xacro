@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="piper">
+
+  <!-- AgileX PiPER (unchanged) -->
+  <xacro:include filename="$(find piper_description)/urdf/piper_description.urdf"/>  <!-- ← file from step 1 -->
+
+
+  <!-- Fixed world frame (RViz fixed frame + massless KDL root) -->
+  <link name="world"/>
+  <joint name="world_to_base" type="fixed">
+    <parent link="world"/>
+    <child link="base_link"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </joint>
+  
+  <!-- ===== Tool parameters (measure these) ===== -->
+  <xacro:property name="tcp_x" value="0.0"/>
+  <xacro:property name="tcp_y" value="0.0"/>
+  <xacro:property name="tcp_z" value="0.12"/>
+  <xacro:property name="tool_sx" value="0.08"/>
+  <xacro:property name="tool_sy" value="0.06"/>
+  <xacro:property name="tool_sz" value="0.14"/>
+  <xacro:property name="tool_mass" value="0.4"/>
+
+
+  <!-- TCP: working point of the tool. Its Z axis = working direction -->
+  <link name="tool_tcp"/>
+  <joint name="tool-tcp" type="fixed">
+    <parent link="link6"/>
+    <child link="tool_tcp"/>
+    <origin xyz="${tcp_x} ${tcp_y} ${tcp_z}" rpy="0 0 0"/>
+  </joint>
+</robot>

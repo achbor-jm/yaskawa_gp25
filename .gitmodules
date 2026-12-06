@@ -1,0 +1,8 @@
+[submodule "yaskawa_moveit/scripts/updated_grinding_detection"]
+	path = yaskawa_moveit/scripts/updated_grinding_detection
+	url = https://github.com/achbor-jm/grinding_detection.git
+	branch = ros-integration
+[submodule "yaskawa_moveit/scripts/grinding_detection"]
+	path = yaskawa_moveit/scripts/grinding_detection
+	url = https://github.com/mathysv-irvis/grinding_detection.git
+	branch = v1.1.0-deployment

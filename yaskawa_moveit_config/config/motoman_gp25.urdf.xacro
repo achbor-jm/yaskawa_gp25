@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="motoman_gp25">
+    <xacro:arg name="use_gazebo" default="false"/>
+    <xacro:arg name="initial_positions_file" default="initial_positions.yaml" />
+
+    <!-- Import motoman_gp25 urdf file -->
+    <!-- <xacro:include filename="$(find motoman_gp25_support)/urdf/gp25.xacro.urdf" /> -->
+    <xacro:include filename="$(find yaskawa_moveit_config)/urdf/gp25.xacro" />
+
+    <!-- Import control_xacro -->
+    <xacro:include filename="motoman_gp25.ros2_control.xacro" />
+
+
+    <xacro:motoman_gp25_ros2_control name="FakeSystem" initial_positions_file="$(arg initial_positions_file)"/>
+    <xacro:if value="$(arg use_gazebo)">
+        <link name="world"/>
+        <joint name="world_fixed" type="fixed">
+            <parent link="world"/>
+            <child link="base_link"/>
+        </joint>
+        <gazebo>
+            <plugin filename="libgazebo_ros2_control.so" name="gazebo_ros2_control">
+                <parameters>$(find yaskawa_moveit_config)/config/ros2_controllers.yaml</parameters>
+            </plugin>
+        </gazebo>
+    </xacro:if>
+
+
+</robot>
+

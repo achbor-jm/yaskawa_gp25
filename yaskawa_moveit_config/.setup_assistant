@@ -1,0 +1,25 @@
+moveit_setup_assistant_config:
+  urdf:
+    package: motoman_gp25_support
+    relative_path: urdf/gp25.xacro.urdf
+  srdf:
+    relative_path: config/motoman_gp25.srdf
+  package_settings:
+    author_name: Achbor JM
+    author_email: achborjm@gmail.com
+    generated_timestamp: 1795415019
+  control_xacro:
+    command:
+      - position
+    state:
+      - position
+      - velocity
+  modified_urdf:
+    xacros:
+      - control_xacro
+  control_xacro:
+    command:
+      - position
+    state:
+      - position
+      - velocity

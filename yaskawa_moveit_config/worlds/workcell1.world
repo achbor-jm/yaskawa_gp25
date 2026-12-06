@@ -1,0 +1,204 @@
+<?xml version="1.0"?>
+<sdf version="1.6">
+  <world name="workcell">
+    <scene>
+      <shadows>false</shadows>
+      <ambient>0.8 0.8 0.8 1</ambient>
+    </scene>
+    <include><uri>model://ground_plane</uri></include>
+    <include><uri>model://sun</uri></include>
+
+    <!-- ===================== TABLE ===================== -->
+    <model name="table">
+      <static>true</static>
+      <pose>1.0 0 0.375 0 0 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><box><size>0.8 1.2 0.75</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>0.8 1.2 0.75</size></box></geometry>
+          <material><ambient>0.55 0.4 0.25 1</ambient><diffuse>0.55 0.4 0.25 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <!-- ===================== PART =====================
+    <model name="part">
+      <pose>1.0 0 0.80 0 0 0</pose>
+      <link name="link">
+        <inertial><mass>0.5</mass>
+          <inertia><ixx>0.001</ixx><iyy>0.001</iyy><izz>0.001</izz></inertia></inertial>
+        <collision name="c"><geometry><box><size>0.1 0.1 0.1</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>0.1 0.1 0.1</size></box></geometry>
+          <material><ambient>0.8 0.1 0.1 1</ambient><diffuse>0.8 0.1 0.1 1</diffuse></material></visual>
+      </link>
+    </model> -->
+
+    <!-- ===================== SAFETY CAGE ===================== -->
+    <model name="cage">
+      <static>true</static>
+
+      <!-- ===== Mesh panels (2.1 m tall, 0.1 m floor gap) ===== -->
+      <link name="panel_back">
+        <pose>-2.5 0 1.15 0 0 0</pose>
+        <collision name="c"><geometry><box><size>0.02 5.0 2.1</size></box></geometry></collision>
+        <visual name="v"><transparency>0.6</transparency><geometry><box><size>0.02 5.0 2.1</size></box></geometry>
+          <material><ambient>0.3 0.3 0.3 1</ambient><diffuse>0.3 0.3 0.3 1</diffuse></material></visual>
+      </link>
+      <link name="panel_front">
+        <pose>2.5 0 1.15 0 0 0</pose>
+        <collision name="c"><geometry><box><size>0.02 5.0 2.1</size></box></geometry></collision>
+        <visual name="v"><transparency>0.6</transparency><geometry><box><size>0.02 5.0 2.1</size></box></geometry>
+          <material><ambient>0.3 0.3 0.3 1</ambient><diffuse>0.3 0.3 0.3 1</diffuse></material></visual>
+      </link>
+      <link name="panel_left">
+        <pose>0 2.5 1.15 0 0 0</pose>
+        <collision name="c"><geometry><box><size>5.0 0.02 2.1</size></box></geometry></collision>
+        <visual name="v"><transparency>0.6</transparency><geometry><box><size>5.0 0.02 2.1</size></box></geometry>
+          <material><ambient>0.3 0.3 0.3 1</ambient><diffuse>0.3 0.3 0.3 1</diffuse></material></visual>
+      </link>
+      <!-- Right side split around the door (door at x = 0.5 … 1.5) -->
+      <link name="panel_right_a">
+        <pose>-1.0 -2.5 1.15 0 0 0</pose>
+        <collision name="c"><geometry><box><size>3.0 0.02 2.1</size></box></geometry></collision>
+        <visual name="v"><transparency>0.6</transparency><geometry><box><size>3.0 0.02 2.1</size></box></geometry>
+          <material><ambient>0.3 0.3 0.3 1</ambient><diffuse>0.3 0.3 0.3 1</diffuse></material></visual>
+      </link>
+      <link name="panel_right_b">
+        <pose>2.0 -2.5 1.15 0 0 0</pose>
+        <collision name="c"><geometry><box><size>1.0 0.02 2.1</size></box></geometry></collision>
+        <visual name="v"><transparency>0.6</transparency><geometry><box><size>1.0 0.02 2.1</size></box></geometry>
+          <material><ambient>0.3 0.3 0.3 1</ambient><diffuse>0.3 0.3 0.3 1</diffuse></material></visual>
+      </link>
+      <!-- Door (closed) -->
+      <link name="door">
+        <pose>1.0 -2.5 1.15 0 0 0</pose>
+        <collision name="c"><geometry><box><size>1.0 0.03 2.1</size></box></geometry></collision>
+        <visual name="v"><transparency>0.4</transparency><geometry><box><size>1.0 0.03 2.1</size></box></geometry>
+          <material><ambient>0.1 0.6 0.1 1</ambient><diffuse>0.1 0.6 0.1 1</diffuse></material></visual>
+      </link>
+
+      <!-- ===== Posts (yellow, 80x80 mm, 2.2 m) ===== -->
+      <link name="post_1"><pose>2.5 2.5 1.1 0 0 0</pose>
+        <collision name="c"><geometry><box><size>0.08 0.08 2.2</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>0.08 0.08 2.2</size></box></geometry>
+          <material><ambient>0.95 0.75 0.05 1</ambient><diffuse>0.95 0.75 0.05 1</diffuse></material></visual></link>
+      <link name="post_2"><pose>-2.5 2.5 1.1 0 0 0</pose>
+        <collision name="c"><geometry><box><size>0.08 0.08 2.2</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>0.08 0.08 2.2</size></box></geometry>
+          <material><ambient>0.95 0.75 0.05 1</ambient><diffuse>0.95 0.75 0.05 1</diffuse></material></visual></link>
+      <link name="post_3"><pose>-2.5 -2.5 1.1 0 0 0</pose>
+        <collision name="c"><geometry><box><size>0.08 0.08 2.2</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>0.08 0.08 2.2</size></box></geometry>
+          <material><ambient>0.95 0.75 0.05 1</ambient><diffuse>0.95 0.75 0.05 1</diffuse></material></visual></link>
+      <link name="post_4"><pose>2.5 -2.5 1.1 0 0 0</pose>
+        <collision name="c"><geometry><box><size>0.08 0.08 2.2</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>0.08 0.08 2.2</size></box></geometry>
+          <material><ambient>0.95 0.75 0.05 1</ambient><diffuse>0.95 0.75 0.05 1</diffuse></material></visual></link>
+      <link name="post_5"><pose>0 2.5 1.1 0 0 0</pose>
+        <collision name="c"><geometry><box><size>0.08 0.08 2.2</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>0.08 0.08 2.2</size></box></geometry>
+          <material><ambient>0.95 0.75 0.05 1</ambient><diffuse>0.95 0.75 0.05 1</diffuse></material></visual></link>
+      <link name="post_6"><pose>-2.5 0 1.1 0 0 0</pose>
+        <collision name="c"><geometry><box><size>0.08 0.08 2.2</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>0.08 0.08 2.2</size></box></geometry>
+          <material><ambient>0.95 0.75 0.05 1</ambient><diffuse>0.95 0.75 0.05 1</diffuse></material></visual></link>
+      <link name="post_7"><pose>2.5 0 1.1 0 0 0</pose>
+        <collision name="c"><geometry><box><size>0.08 0.08 2.2</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>0.08 0.08 2.2</size></box></geometry>
+          <material><ambient>0.95 0.75 0.05 1</ambient><diffuse>0.95 0.75 0.05 1</diffuse></material></visual></link>
+      <link name="post_8"><pose>-1.0 -2.5 1.1 0 0 0</pose>
+        <collision name="c"><geometry><box><size>0.08 0.08 2.2</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>0.08 0.08 2.2</size></box></geometry>
+          <material><ambient>0.95 0.75 0.05 1</ambient><diffuse>0.95 0.75 0.05 1</diffuse></material></visual></link>
+      <!-- Door posts -->
+      <link name="post_door_l"><pose>0.5 -2.5 1.1 0 0 0</pose>
+        <collision name="c"><geometry><box><size>0.08 0.08 2.2</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>0.08 0.08 2.2</size></box></geometry>
+          <material><ambient>0.95 0.75 0.05 1</ambient><diffuse>0.95 0.75 0.05 1</diffuse></material></visual></link>
+      <link name="post_door_r"><pose>1.5 -2.5 1.1 0 0 0</pose>
+        <collision name="c"><geometry><box><size>0.08 0.08 2.2</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>0.08 0.08 2.2</size></box></geometry>
+          <material><ambient>0.95 0.75 0.05 1</ambient><diffuse>0.95 0.75 0.05 1</diffuse></material></visual></link>
+
+      <!-- ===== Top rails ===== -->
+      <link name="rail_back"><pose>-2.5 0 2.2 0 0 0</pose>
+        <visual name="v"><geometry><box><size>0.05 5.0 0.05</size></box></geometry>
+          <material><ambient>0.95 0.75 0.05 1</ambient><diffuse>0.95 0.75 0.05 1</diffuse></material></visual></link>
+      <link name="rail_front"><pose>2.5 0 2.2 0 0 0</pose>
+        <visual name="v"><geometry><box><size>0.05 5.0 0.05</size></box></geometry>
+          <material><ambient>0.95 0.75 0.05 1</ambient><diffuse>0.95 0.75 0.05 1</diffuse></material></visual></link>
+      <link name="rail_left"><pose>0 2.5 2.2 0 0 0</pose>
+        <visual name="v"><geometry><box><size>5.0 0.05 0.05</size></box></geometry>
+          <material><ambient>0.95 0.75 0.05 1</ambient><diffuse>0.95 0.75 0.05 1</diffuse></material></visual></link>
+      <link name="rail_right"><pose>0 -2.5 2.2 0 0 0</pose>
+        <visual name="v"><geometry><box><size>5.0 0.05 0.05</size></box></geometry>
+          <material><ambient>0.95 0.75 0.05 1</ambient><diffuse>0.95 0.75 0.05 1</diffuse></material></visual></link>
+    </model>
+
+        <!-- ===================== OVERHEAD CAMERA ===================== -->
+    <model name="overhead_camera">
+      <static>true</static>
+
+      <!-- Mounting beam across the top of the cage -->
+      <link name="beam">
+        <pose>1.0 0 2.2 0 0 0</pose>
+        <collision name="c"><geometry><box><size>0.06 5.0 0.06</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>0.06 5.0 0.06</size></box></geometry>
+          <material><ambient>0.95 0.75 0.05 1</ambient><diffuse>0.95 0.75 0.05 1</diffuse></material></visual>
+      </link>
+
+      <!-- Camera: pitched 90° so its view axis (+X) points straight down -->
+      <link name="camera_link">
+        <pose>1.0 0 2.14 0 1.5708 0</pose>
+        <visual name="v"><geometry><box><size>0.06 0.10 0.06</size></box></geometry>
+          <material><ambient>0.1 0.1 0.1 1</ambient><diffuse>0.1 0.1 0.1 1</diffuse></material></visual>
+        <sensor name="overhead_camera" type="camera">
+          <always_on>true</always_on>
+          <update_rate>30</update_rate>
+          <visualize>true</visualize>
+          <camera>
+            <horizontal_fov>1.047</horizontal_fov>
+            <image><width>1280</width><height>720</height><format>R8G8B8</format></image>
+            <clip><near>0.05</near><far>10.0</far></clip>
+          </camera>
+          <plugin name="overhead_camera_controller" filename="libgazebo_ros_camera.so">
+            <camera_name>overhead_camera</camera_name>
+            <frame_name>overhead_camera_optical</frame_name>
+          </plugin>
+        </sensor>
+      </link>
+    </model>
+
+    <!-- Cclose up camera -->
+    <model name="inspection_camera">
+      <static>true</static>
+      <link name="camera_link">
+        <pose>1.0 0 1.60 0 1.5708 0</pose>
+        <sensor name="inspection_camera" type="camera">
+          <always_on>true</always_on>
+          <update_rate>10</update_rate>
+          <camera>
+            <horizontal_fov>0.45</horizontal_fov>
+            <image><width>2448</width><height>2048</height><format>R8G8B8</format></image>
+            <clip><near>0.05</near><far>5.0</far></clip>
+          </camera>
+          <plugin name="inspection_camera_controller" filename="libgazebo_ros_camera.so">
+            <camera_name>inspection_camera</camera_name>
+            <frame_name>inspection_camera_optical</frame_name>
+          </plugin>
+        </sensor>
+      </link>
+    </model>
+
+    <!-- Camera view: looking into the cell from outside -->
+    <gui>
+      <camera name="user_camera">
+        <pose>6.5 -6.5 4.5 0 0.45 2.36</pose>
+      </camera>
+    </gui>
+
+    <!-- Custom image -->
+    <include>
+      <uri>model://table_image</uri>
+      <pose>1.0 0 0.751 0 0 0</pose>
+    </include>
+  </world>
+</sdf>

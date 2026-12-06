@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+build/
+install/
+log/
+.vscode/
+*.swp
+# third-party packages pulled in via deps.repos
+piper_ros/
+motoman*/
