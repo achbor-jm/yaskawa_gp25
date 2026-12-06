@@ -1,0 +1,9 @@
+cmake_minimum_required(VERSION 3.12)
+
+project(motoman_gp25_support NONE)
+
+find_package(ament_cmake REQUIRED)
+ament_package()
+
+install(DIRECTORY config launch meshes urdf dae
+  DESTINATION share/${PROJECT_NAME})

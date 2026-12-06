@@ -7,4 +7,3 @@ log/
 *.swp
 # third-party packages pulled in via deps.repos
 piper_ros/
-motoman*/
