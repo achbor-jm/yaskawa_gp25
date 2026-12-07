@@ -1,4 +1,4 @@
-# yaskawa_ws — Camera-guided robot workcell (Yaskawa GP25 sim + AgileX PiPER)
+# yaskawa_GP25 — Camera-guided robot workcell (Yaskawa GP25 sim + AgileX PiPER)
 
 ROS 2 Humble workspace for a camera-guided surface-treatment cell. A camera looks down on a plate,
 paint/coating regions are detected, and the robot either moves to a clicked point or covers a whole
